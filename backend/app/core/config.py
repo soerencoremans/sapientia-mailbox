@@ -14,6 +14,13 @@ DB_PORT = int(os.getenv("DB_PORT", "5432"))
 DB_SSL_QUERY = os.getenv("DB_SSL_QUERY", "")
 APP_ENV = os.getenv("APP_ENV", "development")
 
+MAIL_USER = os.getenv("MAIL_USER")
+MAIL_PASS = os.getenv("MAIL_PASS")
+MAIL_PORT = int(os.getenv("MAIL_PORT", "465"))
+MAIL_SERVER = os.getenv("MAIL_SERVER", "smtp.resend.com")
+MAIL_STARTTLS = os.getenv("MAIL_STARTTLS", "false").lower() == "true"
+MAIL_SSL_TLS = os.getenv("MAIL_SSL_TLS", "true").lower() == "true"
+
 _ssl: dict[str, str] = {}
 if DB_SSL_QUERY:
     for _part in DB_SSL_QUERY.split("&"):

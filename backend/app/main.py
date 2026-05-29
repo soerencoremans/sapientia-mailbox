@@ -3,6 +3,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.mailboxes import router as mailboxes_router
+from app.api.messages import router as messages_router
+from app.api.send import router as send_router
 from app.api.webhooks import router as webhooks_router
 from app.core.config import APP_ENV
 from app.db.session import check_connection
@@ -25,3 +28,6 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Sapientia Mail", lifespan=lifespan)
 
 app.include_router(webhooks_router, prefix="/webhooks")
+app.include_router(mailboxes_router)
+app.include_router(send_router)
+app.include_router(messages_router)

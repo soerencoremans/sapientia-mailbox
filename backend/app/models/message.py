@@ -20,6 +20,7 @@ class Message(Base):
     resend_email_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     message_id: Mapped[str | None] = mapped_column(String(998), nullable=True)
     sender: Mapped[str] = mapped_column(String(255), nullable=False)
+    recipient: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     subject: Mapped[str] = mapped_column(String(998), nullable=False)
     text_body: Mapped[str | None] = mapped_column(Text, nullable=True)
     html_body: Mapped[str | None] = mapped_column(Text, nullable=True)
